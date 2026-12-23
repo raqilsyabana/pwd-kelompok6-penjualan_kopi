@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 14, 2026 at 11:55 PM
+-- Generation Time: Dec 23, 2026 at 12:28 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.3.29
 
@@ -86,7 +86,8 @@ CREATE TABLE `users` (
   `id_user` int NOT NULL,
   `username` varchar(50) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `nama_kasir` varchar(100) NOT NULL
+  `nama_kasir` varchar(100) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
