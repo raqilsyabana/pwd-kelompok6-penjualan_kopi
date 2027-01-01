@@ -1,3 +1,33 @@
+<?php
+// Fitur Transaksi: halaman kasir untuk input pesanan kopi (bisa banyak item)
+
+/* Nama : Muhammad Parsa Ramadhan
+   NIM  : 250102084
+*/
+
+require_once "auth.php";
+require_once "koneksi.php";
+
+// Ambil daftar menu kopi dari database
+$sql = "SELECT id_menu, nama_menu, harga FROM menu_kopi ORDER BY nama_menu ASC";
+$hasil = mysqli_query($koneksi, $sql);
+
+// Cek apakah query berhasil
+if (!$hasil) {
+    die("Gagal mengambil daftar menu: " . mysqli_error($koneksi));
+}
+
+// Buat array menu untuk dikirim ke JavaScript
+$menu = [];
+while ($baris = mysqli_fetch_assoc($hasil)) {
+    // Ubah angka jadi integer agar rapi di json_encode
+    $menu[] = [
+        "id_menu" => (int) $baris["id_menu"],
+        "nama_menu" => $baris["nama_menu"],
+        "harga" => (int) $baris["harga"]
+    ];
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
