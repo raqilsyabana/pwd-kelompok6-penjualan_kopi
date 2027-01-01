@@ -33,7 +33,7 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 <head>
     <meta charset="UTF-8">
     <title>Kasir - KopiKita</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <nav class="navbar">
@@ -41,7 +41,7 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
         <div class="nav-links">
             <a href="transaksi.php" class="active">Kasir</a>
             <a href="riwayat.php">Riwayat</a>
-            <a href="menu.php">Menu Kopi</a>
+            <a href="daftar_menu.php">Menu Kopi</a>
             <span class="kasir-nama"><?php echo htmlspecialchars($_SESSION["nama_kasir"]); ?></span>
             <form class="inline" action="logout.php" method="post">
                 <button type="submit" class="btn-logout">Logout</button>
@@ -55,10 +55,10 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 
         <?php if (empty($menu)) { ?>
             <p class="gagal">Belum ada menu kopi. Tambahkan dulu di halaman 
-                <a href="menu_tambah.php">Menu Kopi</a>.
+                <a href="tambah_menu.php">Menu Kopi</a>.
             </p>
         <?php } else { ?>
-            <form action="transaksi_proses.php" method="post" onsubmit="return cekTransaksi()">
+            <form action="proses_transaksi.php" method="post" onsubmit="return cekTransaksi()">
                 <label for="nama_pelanggan">Nama Pelanggan</label>
                 <input type="text" id="nama_pelanggan" name="nama_pelanggan" placeholder="Contoh: Raqil">
 
@@ -92,6 +92,6 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
         <?php } ?>
     </div>
 
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>
