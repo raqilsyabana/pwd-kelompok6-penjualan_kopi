@@ -72,3 +72,58 @@ if (!$hasil) {
     <?php } elseif ($status == "gagal") { ?>
         <p class="gagal">Menu gagal dihapus karena kemungkinan sudah dipakai transaksi.</p>
     <?php } ?>
+
+    <!-- Membuat tabel untuk menampilkan daftar menu kopi dengan kolom No, Nama Menu Kopi, Kategori, Harga, dan Aksi lebih rapi-->
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Menu Kopi</th>
+                    <th>Kategori</th>
+                    <th>Harga</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php // Cek apakah ada data menu kopi yang diambil dari database
+                        // jika tidak ada tampilkan pesan "Tidak ada data menu kopi."
+                    if (mysqli_num_rows($hasil) == 0) {?>
+                    <tr>
+                        <td colspan="5" class="kosong">Tidak ada data menu kopi.</td>
+                    </tr>
+                <?php } else {
+                    // Nomor urut untuk menampilkan nomor pada tabel, dimulai dari 1
+                    $no = 1;
+                    // Looping/Perulangan untuk menampilkan setiap baris data menu kopi yang diambil dari database
+                    while ($baris = mysqli_fetch_assoc($hasil)) { ?>
+                        <tr>
+                            <!-- Menampilkan nomor urut, nama menu kopi, kategori, harga dalam format rupiah, dan tombol aksi untuk edit dan hapus -->
+                            <td><?php echo $no++; ?></td>
+                            <!-- Menggunakan htmlspecialchars agar karakter khusus pada nama menu dan kategori tidak dieksekusi sebagai kode HTML, sehingga mencegah serangan XSS -->
+                            <td><b><?php echo htmlspecialchars($baris["nama_menu"]); ?></b></td>
+                            <td><span class="badge"><?php echo htmlspecialchars($baris["kategori"]); ?></span></td>
+                            <!-- number_format untuk mengubah angka harga menjadi format rupiah dengan pemisah ribuan titik dan tanpa desimal -->
+                            <td>Rp <?php echo number_format($baris["harga"], 0, ",", "."); ?></td>
+                            <td class="kolom-aksi">
+                                <!-- Mengarahkan ke halaman edit_menu.php dengan mengirimkan id_menu melalui URL untuk mengedit data menu kopi tertentu -->
+                                <a href="edit_menu.php?id=<?php echo (int) $baris["id_menu"]; ?>" class="btn btn-biru">Edit</a>
+                                <!-- Form hapus mengirim data id_menu melalui method POST ke hapus_menu.php, dan memanggil konfirmasi JS sebelum menghapus -->
+                                <form action="hapus_menu.php" method="POST" class="inline"
+                                    data-nama="menu <?php echo htmlspecialchars($baris["nama_menu"], ENT_QUOTES); ?>"
+                                    onsubmit="return konfirmasiHapus(this.dataset.nama)">
+                                    <input type="hidden" name="id_menu" value="<?php echo (int) $baris["id_menu"]; ?>">
+                                    <button type="submit" class="btn btn-merah">Hapus</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <?php }
+                } ?>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Menghubungkan file JavaScript eksternal untuk menambahkan interaktivitas pada halaman, seperti konfirmasi hapus -->
+    <script src="js/script.js"></script>
+</body>
+</html>
