@@ -73,3 +73,51 @@ for ($i = 0; $i < count($id_menu); $i++) {
     ];
 }
 mysqli_stmt_close($cek_harga);
+
+// 1. Simpan header nota ke tabel transaksi (kolom total_harga)
+$id_user = (int) $_SESSION["user_id"];
+$sql = "INSERT INTO transaksi (id_user, nama_pelanggan, total_harga) VALUES (?, ?, ?)";
+$stmt = mysqli_prepare($koneksi, $sql);
+if (!$stmt) {
+    die("Error query transaksi: " . mysqli_error($koneksi));
+}
+
+mysqli_stmt_bind_param($stmt, "isi", $id_user, $nama, $total);
+if (!mysqli_stmt_execute($stmt)) {
+    die("Gagal menyimpan transaksi: " . mysqli_stmt_error($stmt) . " <a href='transaksi.php'>Kembali</a>");
+}
+
+$id_transaksi = (int) mysqli_insert_id($koneksi);
+mysqli_stmt_close($stmt);
+
+// 2. Simpan setiap item ke tabel detail_transaksi
+$sql2 = "INSERT INTO detail_transaksi (id_transaksi, id_menu, opsi_kopi, jumlah, harga_satuan, subtotal) VALUES (?, ?, ?, ?, ?, ?)";
+$stmt2 = mysqli_prepare($koneksi, $sql2);
+if (!$stmt2) {
+    $query = "DELETE FROM transaksi WHERE id_transaksi = " . $id_transaksi;
+    mysqli_query($koneksi, $query);
+    die("Error query detail transaksi: " . mysqli_error($koneksi));
+}
+
+// Loop untuk menyimpan setiap item ke detail_transaksi
+foreach ($items as $it) {
+    $m_id = $it["id_menu"];
+    $opsi = $it["opsi"];
+    $qty = $it["jumlah"];
+    $hrg = $it["harga"];
+    $sub = $it["subtotal"];
+
+    mysqli_stmt_bind_param($stmt2, "iisiii", $id_transaksi, $m_id, $opsi, $qty, $hrg, $sub);
+    if (!mysqli_stmt_execute($stmt2)) {
+        $err = mysqli_stmt_error($stmt2);
+        mysqli_stmt_close($stmt2);
+        // Hapus header transaksi jika ada item yang gagal tersimpan
+        $query2 = "DELETE FROM transaksi WHERE id_transaksi = " . $id_transaksi;
+        mysqli_query($koneksi, $query2);
+        die("Gagal menyimpan rincian pesanan: " . $err . " <a href='transaksi.php'>Kembali</a>");
+    }
+}
+mysqli_stmt_close($stmt2);
+
+header("Location: detail_transaksi.php?id=" . $id_transaksi . "&status=sukses");
+exit;
