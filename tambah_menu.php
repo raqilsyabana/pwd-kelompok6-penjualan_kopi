@@ -52,3 +52,77 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 ?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <!-- Mengatur tampilan agar responsif di berbagai perangkat -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Menu Kopi</title>
+    <!-- Menghubungkan file CSS eksternal untuk mengatur tampilan halaman -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Membuat navigasi di atas halaman dengan nama brand, link ke halaman lain, dan menampilkan nama kasir yang sedang login -->
+    <nav class="navbar">
+        <span class="brand">KopiKita</span>
+        <div class="nav-links">
+            <a href="transaksi.php">Kasir</a>
+            <a href="riwayat.php">Riwayat Transaksi</a>
+            <!-- Class "aktif" digunakan untuk menandai halaman yang sedang aktif, dalam hal ini halaman daftar_menu.php -->
+            <a href="daftar_menu.php" class="aktif">Daftar Menu Kopi</a>
+            <!-- Menampilkan nama kasir yang sedang login dari session dengan aman menggunakan htmlspecialchars untuk mencegah XSS -->
+            <span class="kasir"><?php echo htmlspecialchars($_SESSION["nama_kasir"]); ?></span>
+            <!-- Tombol logout menggunakan method POST agar proses keluar lebih aman dan tidak bisa diakses langsung melalui URL -->
+            <form class="inline" action="logout.php" method="POST">
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container-kecil">
+        <h2>Tambah Menu Kopi</h2>
+        <p class="deskripsi">Menambahkan menu kopi baru ke dalam daftar.</p>
+
+        <!-- Menampilkan pesan error jika ada kesalahan input atau proses update data menu kopi gagal -->
+        <?php if ($error != "") { ?>
+            <p class="gagal"><?php echo htmlspecialchars($error); ?></p>
+        <?php } ?>
+
+        <!-- Form mengirim data kembali ke halaman ini dan menjalankan cekMenu() di JS untuk validasi sebelum submit -->
+        <form method="POST" action="tambah_menu.php"
+            onsubmit="return cekMenu()">
+            <!-- Input nama menu kopi dengan menggunakan htmlspecialchars untuk menjaga agar teks tidak terbaca sebagai kode HTML -->
+            <label for="nama_menu">Nama Menu</label>
+            <input type="text" id="nama_menu" name="nama_menu" 
+            placeholder="Contoh: Kopi Susu Gula Aren" value="<?php echo htmlspecialchars($nama); ?>">
+
+            <!-- Mengatur label dan dropdown untuk kategori menu kopi agar pengguna dapat memilih kategori yang sesuai secara otomatis menggunakan atribut selected -->
+            <label for="kategori">Kategori</label>
+            <select id="kategori" name="kategori">
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Signature" <?php if ($kategori == "Signature") 
+                    echo "selected"; ?>>Signature</option>
+                <option value="Espresso Based" <?php if ($kategori == "Espresso Based") 
+                    echo "selected"; ?>>Espresso Based</option>
+                <option value="Manual Brew" <?php if ($kategori == "Manual Brew") 
+                    echo "selected"; ?>>Manual Brew</option>
+            </select>
+
+            <!-- Mengatur label dan input untuk harga menu kopi dengan tipe number agar hanya menerima angka -->
+            <label for="harga">Harga (Rp)</label>
+            <input type="number" id="harga" name="harga" 
+            placeholder="Contoh: 20000" value="<?php echo htmlspecialchars($harga); ?>">
+
+            <!-- Tombol untuk menyimpan perubahan data menu kopi dan tombol untuk kembali ke halaman daftar menu kopi -->
+            <div class="form-aksi">
+                <button type="submit" name="simpan" class="btn btn-hijau">Simpan Menu</button>
+                <a href="daftar_menu.php" class="btn btn-abu">Kembali</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Menghubungkan file JavaScript eksternal untuk menambahkan interaktivitas pada halaman, seperti fungsi validasi cekMenu -->
+    <script src="js/script.js"></script>
+</body>
+</html>
