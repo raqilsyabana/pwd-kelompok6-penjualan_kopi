@@ -23,3 +23,41 @@ if (!$hasil) {
     mysqli_error($koneksi));
 }
 ?>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <!-- Mengatur tampilan agar responsif di berbagai perangkat -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Menu Kopi</title>
+    <!-- Menghubungkan file CSS eksternal untuk mengatur tampilan halaman -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Membuat navigasi di atas halaman dengan nama brand, link ke halaman lain, dan menampilkan nama kasir yang sedang login -->
+    <nav class="navbar">
+        <span class="brand">KopiKita</span>
+        <div class="nav-links">
+            <a href="transaksi.php">Kasir</a>
+            <a href="riwayat.php">Riwayat Transaksi</a>
+            <!-- Class "aktif" digunakan untuk menandai halaman yang sedang aktif, dalam hal ini halaman daftar_menu.php -->
+            <a href="daftar_menu.php" class="aktif">Daftar Menu Kopi</a>
+            <!-- Menampilkan nama kasir yang sedang login dari session dengan aman menggunakan htmlspecialchars untuk mencegah XSS -->
+            <span class="kasir"><?php echo htmlspecialchars($_SESSION["nama_kasir"]); ?></span>
+            <!-- Tombol logout menggunakan method POST agar proses keluar lebih aman dan tidak bisa diakses langsung melalui URL -->
+            <form class="inline" action="logout.php" method="POST">
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container">
+        <! -- Bagian header atas halaman yang menampilkan judul dan deskripsi halaman, serta tombol untuk menambahkan menu baru -->
+        <div class="header-atas">
+            <div>
+                <h2>Daftar Menu Kopi</h2>
+                <p class="deskripsi">Kelola daftar minuman, kategori, dan harga menu KopiKita.</p>
+            </div>
+        <a href="tambah_menu.php" class="btn btn-hijau">Tambah Menu</a>
+    </div>
