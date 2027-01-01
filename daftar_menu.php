@@ -61,3 +61,14 @@ if (!$hasil) {
             </div>
         <a href="tambah_menu.php" class="btn btn-hijau">Tambah Menu</a>
     </div>
+
+    <!-- Menampilkan pesan sukses atau gagal berdasarkan nilai status yang diterima dari URL (tambah, edit, atau hapus) -->
+    <?php if ($status == "tambah") { ?>
+        <p class="sukses">Data menu kopi berhasil ditambahkan.</p>
+    <?php } elseif ($status == "edit") { ?>
+        <p class="sukses">Data menu kopi berhasil diubah.</p>
+    <?php } elseif ($status == "hapus") { ?>
+        <p class="sukses">Data menu kopi berhasil dihapus.</p>
+    <?php } elseif ($status == "gagal") { ?>
+        <p class="gagal">Menu gagal dihapus karena kemungkinan sudah dipakai transaksi.</p>
+    <?php } ?>
