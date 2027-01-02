@@ -222,3 +222,76 @@ select:focus {
 /* ====== Fitur CRUD ======== */
 
 /* ====== Fitur Transaksi dan Struk ====== */
+h3 {
+    margin-top: 22px;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.qty {
+    width: 75px !important;
+    text-align: center;
+}
+
+.total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0;
+    padding: 14px 18px;
+    background: #efe6dc;
+    border-left: 5px solid #4e342e;
+    border-radius: 6px;
+    color: #3e2723;
+    font-size: 16px;
+}
+
+.total-box strong {
+    font-size: 22px;
+}
+
+.total-row td {
+    background: #efe6dc;
+    border-top: 2px solid #c89f74;
+    border-bottom: none;
+}
+
+.opsi-teks {
+    color: #6d5b52;
+}
+
+/* tampilan kop & footer struk */
+.struk-header {
+    text-align: center;
+    border-bottom: 2px dashed #c8b8a6;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+}
+
+.struk-header h2 {
+    font-size: 24px;
+}
+
+.struk-header p {
+    margin: 0;
+    font-size: 14px;
+    color: #6d5b52;
+}
+
+.info-table td {
+    border: none;
+    padding: 4px 6px;
+}
+
+.info-table tr:nth-child(even),
+.info-table tr:hover {
+    background: transparent;
+}
+
+.struk-footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #6d5b52;
+    font-style: italic;
+}
