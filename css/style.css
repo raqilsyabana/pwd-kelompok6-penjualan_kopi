@@ -220,5 +220,125 @@ select:focus {
 }
 
 /* ====== Fitur CRUD ======== */
+/*
+Nama : Tita Melda Safira
+NIM : 250102095
+Kelas : TI-2C
+Fitur : CSS 
+*/
+
+/* Mengatur bagian judul halaman dan tombol kanan agar sejajar
+.header-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+/* Merapikan deretan tombol di bawah form supaya sejajar dan diberi jarak*/
+.form-aksi {
+    margin-top: 20px;
+    display: flex;
+    gap: 8px;
+}
+
+/* Tampilan tombol dengan warna biru digunakan untuk aksi Edit */
+.btn-biru {
+    background-color: #007bff;
+    color: #fff;
+    padding: 6px 11px;
+    font-size: 14px;
+}
+
+/* Warna tombol biru menjadi lebih gelap saat kursor diarahkan */
+.btn-biru:hover {
+    background-color: #0056b3;
+}
+
+/* Tampilan tombol dengan warna merah digunakan untuk aksi Hapus */
+.btn-merah {
+    background-color: #dc3545;
+    color: #fff;
+    padding: 6px 11px;
+    font-size: 14px;
+}
+
+/* Warna tombol merah menjadi lebih gelap saat kursor diarahkan */
+.btn-merah:hover {
+    background-color: #c82333;
+}
+
+/* Tampilan tombol dengan warna abu digunakan untuk aksi Kembali/Batal */
+.btn-abu {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+/* Warna tombol abu menjadi lebih gelap saat kursor diarahkan */
+.btn-abu:hover {
+    background-color: #5a6268;
+}
+
+
+/* Gaya label kecil berbentuk kapsul untuk menampilkan kategori menu kopi */
+.badge {
+    display: inline-block;
+    background: #d8cfc2;
+    color: #4e342e;;
+    padding: 3px 10px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Agar tabel bisa digeser ke samping (horizontal scrolling) saat membuka layar yang sempit */
+.table-wrap {
+    overflow-x: auto;
+}
+
+/* Mengatur tabel supaya lebarnya penuh, garis menyatu, dan ada jarak atas bawah */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+/* Memberi garis bawah, jarak isi sel, rata kiri, dan ukuran huruf tiap sel*/
+th, td {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* Tampilan khusus bagian header tabel agar terlihat jelas berbeda dengan isi*/
+th {
+    background: #f2f2f2;
+    color: #3e2723;
+    font-weight: bold;
+}
+
+/* Memberi warna abu abu tipis pada baris genap supaya tabel lebih mudah dibaca */
+tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Menyorot baris tabel saat kursor berada di atasnya */
+tbody tr:hover {
+    background: #f1f1f1;
+}
+
+/* Mengatur tulisan pesan saat data tabel kosong agar berada di tengah */
+.kosong {
+    text-align: center;
+    color: #888;
+    padding: 18px;
+}
+
+/* Menjaga tombol di kolom aksi tetap satu baris dan tidak turun ke bawah */
+.kolom-aksi {
+    white-space: nowrap;
+}
 
 /* ====== Fitur Transaksi dan Struk ====== */
