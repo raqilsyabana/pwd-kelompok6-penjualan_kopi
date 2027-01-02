@@ -59,3 +59,54 @@ function hapusBaris(tombol) {
     tombol.closest("tr").remove();
     hitungTotal();
 }
+
+// Menghitung subtotal setiap baris dan total bayar keseluruhan
+function hitungTotal() {
+    var baris = document.querySelectorAll("#isi-pesanan tr");
+    var total = 0;
+
+    // Hitung subtotal tiap baris dan total keseluruhan
+    for (var i = 0; i < baris.length; i++) {
+        var pilih = baris[i].querySelector(".pilih-menu");
+        var harga = 0;
+
+        // Ambil harga dari atribut data-harga pada option yang dipilih
+        if (pilih && pilih.selectedIndex >= 0) {
+            harga = Number(pilih.options[pilih.selectedIndex].getAttribute("data-harga")) || 0;
+        }
+        var qty = Number(baris[i].querySelector(".qty").value) || 0;
+        var sub = qty > 0 ? harga * qty : 0;
+
+        baris[i].querySelector(".subtotal").textContent = "Rp " + sub.toLocaleString("id-ID");
+        total = total + sub;
+    }
+
+    document.getElementById("total-bayar").textContent = "Rp " + total.toLocaleString("id-ID");
+}
+
+// Validasi form transaksi sebelum dikirim ke transaksi_proses.php
+function cekTransaksi() {
+    var nama = document.getElementById("nama_pelanggan").value.trim();
+    if (nama == "") {
+        alert("Nama pelanggan wajib diisi!");
+        return false;
+    }
+
+    // Validasi setiap baris item pesanan
+    var baris = document.querySelectorAll("#isi-pesanan tr");
+    for (var i = 0; i < baris.length; i++) {
+        var menu = baris[i].querySelector(".pilih-menu").value;
+        var qty = Number(baris[i].querySelector(".qty").value);
+
+        // Validasi menu dan jumlah
+        if (menu == "") {
+            alert("Menu pada baris ke-" + (i + 1) + " belum dipilih!");
+            return false;
+        }
+        if (isNaN(qty) || qty <= 0) {
+            alert("Jumlah pada baris ke-" + (i + 1) + " harus lebih dari 0!");
+            return false;
+        }
+    }
+    return true;
+}
