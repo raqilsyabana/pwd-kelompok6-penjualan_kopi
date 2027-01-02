@@ -220,5 +220,64 @@ select:focus {
 }
 
 /* ====== Fitur CRUD ======== */
+/*
+Nama : Tita Melda Safira
+NIM : 250102095
+Kelas : TI-2C
+Fitur : CSS 
+*/
+
+/* Mengatur bagian judul halaman dan tombol kanan agar sejajar
+.header-atas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+/* Merapikan deretan tombol di bawah form supaya sejajar dan diberi jarak*/
+.form-aksi {
+    margin-top: 20px;
+    display: flex;
+    gap: 8px;
+}
+
+/* Tampilan tombol dengan warna biru digunakan untuk aksi Edit */
+.btn-biru {
+    background-color: #007bff;
+    color: #fff;
+    padding: 6px 11px;
+    font-size: 14px;
+}
+
+/* Warna tombol biru menjadi lebih gelap saat kursor diarahkan */
+.btn-biru:hover {
+    background-color: #0056b3;
+}
+
+/* Tampilan tombol dengan warna merah digunakan untuk aksi Hapus */
+.btn-merah {
+    background-color: #dc3545;
+    color: #fff;
+    padding: 6px 11px;
+    font-size: 14px;
+}
+
+/* Warna tombol merah menjadi lebih gelap saat kursor diarahkan */
+.btn-merah:hover {
+    background-color: #c82333;
+}
+
+/* Tampilan tombol dengan warna abu digunakan untuk aksi Kembali/Batal */
+.btn-abu {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+/* Warna tombol abu menjadi lebih gelap saat kursor diarahkan */
+.btn-abu:hover {
+    background-color: #5a6268;
+}
 
 /* ====== Fitur Transaksi dan Struk ====== */
