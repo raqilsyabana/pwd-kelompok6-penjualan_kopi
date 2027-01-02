@@ -280,4 +280,65 @@ Fitur : CSS
     background-color: #5a6268;
 }
 
+
+/* Gaya label kecil berbentuk kapsul untuk menampilkan kategori menu kopi */
+.badge {
+    display: inline-block;
+    background: #d8cfc2;
+    color: #4e342e;;
+    padding: 3px 10px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Agar tabel bisa digeser ke samping (horizontal scrolling) saat membuka layar yang sempit */
+.table-wrap {
+    overflow-x: auto;
+}
+
+/* Mengatur tabel supaya lebarnya penuh, garis menyatu, dan ada jarak atas bawah */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+/* Memberi garis bawah, jarak isi sel, rata kiri, dan ukuran huruf tiap sel*/
+th, td {
+    border-bottom: 1px solid #ddd;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* Tampilan khusus bagian header tabel agar terlihat jelas berbeda dengan isi*/
+th {
+    background: #f2f2f2;
+    color: #3e2723;
+    font-weight: bold;
+}
+
+/* Memberi warna abu abu tipis pada baris genap supaya tabel lebih mudah dibaca */
+tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Menyorot baris tabel saat kursor berada di atasnya */
+tbody tr:hover {
+    background: #f1f1f1;
+}
+
+/* Mengatur tulisan pesan saat data tabel kosong agar berada di tengah */
+.kosong {
+    text-align: center;
+    color: #888;
+    padding: 18px;
+}
+
+/* Menjaga tombol di kolom aksi tetap satu baris dan tidak turun ke bawah */
+.kolom-aksi {
+    white-space: nowrap;
+}
+
 /* ====== Fitur Transaksi dan Struk ====== */
